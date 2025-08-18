@@ -4,10 +4,14 @@ import torch.optim as optim
 from torchvision import datasets, transforms
 import matplotlib.pyplot as plt
 
+#set up device for computation
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Using device: {device}")
 
+#tranforming data to a tensor
 transform = transforms.ToTensor()
+
+#loading the data
 mnist_data = datasets.MNIST(root='./data', train=True, download=True, transform=transform)
 data_loader = torch.utils.data.DataLoader(dataset=mnist_data, batch_size=64, shuffle=True)
 
@@ -57,7 +61,7 @@ model = Autoencoder().to(device)
 criterion = nn.MSELoss()
 optimizer = optim.Adam(model.parameters(), lr=1e-3, weight_decay=1e-5)
 
-num_epochs = 20
+num_epochs = 6
 output = []
 
 for epoch in range(num_epochs):
